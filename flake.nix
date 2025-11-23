@@ -1,25 +1,28 @@
 {
-  description = "My Home Manager configuration";
+  description = "Home Manager configuration of use 'leonel'";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-23.11";
+    nixpkgs = {
+      url = "github:nixos/nixpkgs/nixos-unstable";
+    };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-23.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
+  outputs =
+    { nixpkgs, home-manager, ... }:
     let
-      lib = nixpkgs.lib;
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in {
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
       homeConfigurations = {
         leonel = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          modules = [ ./home/default.nix ];
+          modules = [ ./home ];
         };
       };
     };
