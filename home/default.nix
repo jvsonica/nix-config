@@ -6,6 +6,7 @@
     ./desktop
     ./apps
     ./dev
+    ./fonts.nix
   ];
 
   home = {
